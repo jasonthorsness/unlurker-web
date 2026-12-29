@@ -23,7 +23,15 @@ interface ApiResponse {
   secondChanceFailed: boolean;
 }
 
-export async function loader({ request }: Route.LoaderArgs) {
+// The browser keeps a page for 15 seconds; Cloudflare may serve it stale while refreshing in the background.
+export function headers() {
+  return {
+    "Cache-Control": "public, max-age=15",
+    "Cloudflare-CDN-Cache-Control": "public, max-age=15, stale-while-revalidate=15",
+  };
+}
+
+export async function loader({ request, context }: Route.LoaderArgs) {
   const sp = new URL(request.url).searchParams;
   const minBy = sp.get("min-by") ?? "3";
   const maxAge = sp.get("max-age") ?? "8h";
@@ -37,7 +45,7 @@ export async function loader({ request }: Route.LoaderArgs) {
     user,
   }).toString();
 
-  const res = await fetch(`${process.env.UNL_API}/active?${params}`);
+  const res = await fetch(`${context.cloudflare.env.UNL_API}/active?${params}`);
   if (!res.ok) throw new Error("Failed to fetch data");
   const apiResponse = ((await res.json()) ?? {
     items: [],

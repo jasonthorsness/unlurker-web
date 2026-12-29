@@ -5,16 +5,10 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
-  useLoaderData,
 } from "react-router";
-import FathomAnalytics from "./fathomAnalytics";
 
 import type { Route } from "./+types/root";
 import "./app.css";
-
-export function loader() {
-  return { fathomSiteId: process.env.FATHOM_SITE_ID };
-}
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -58,8 +52,6 @@ export function meta() {
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {
-  let { fathomSiteId } = useLoaderData<{ fathomSiteId: string }>();
-
   return (
     <html lang="en">
       <head>
@@ -74,7 +66,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <body id="top" className="max-w-7xl mx-auto p-0 sm:p-1 font-sans">
         {children}
         <div className="block h-[10vh]"></div>
-        <FathomAnalytics siteID={fathomSiteId} />
         <ScrollRestoration />
         <Scripts />
       </body>

@@ -1,0 +1,6 @@
+# No rule for /assets: a Cache-Control header would also apply to 404s, so browsers could hold on
+# to a script that failed to load during a deploy.
+/*.png
+  Cache-Control: public, max-age=600
+/favicon.ico
+  Cache-Control: public, max-age=600

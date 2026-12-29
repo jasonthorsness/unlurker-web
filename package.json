@@ -1,37 +1,35 @@
 {
-  "name": "frontend",
+  "name": "unlurker-web",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "react-router build",
     "dev": "react-router dev",
-    "typecheck": "react-router typegen && tsc"
+    "preview": "npm run build && vite preview",
+    "deploy": "npm run build && wrangler deploy",
+    "typecheck": "wrangler types && react-router typegen && tsc"
   },
   "dependencies": {
-    "@headlessui/react": "^2.2.9",
+    "@headlessui/react": "^2.2.10",
     "@heroicons/react": "^2.2.0",
     "@mdx-js/rollup": "^3.1.1",
-    "@react-router/node": "^7.11.0",
-    "@react-router/serve": "*",
-    "fathom-client": "^3.7.2",
-    "isbot": "^5.1.32",
-    "react": "^19.2.3",
-    "react-dom": "^19.2.3",
+    "framer-motion": "^12.43.0",
+    "isbot": "^5.2.10",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-router": "^7.11.0"
   },
   "devDependencies": {
-    "@react-router/dev": "^7.11.0",
-    "@tailwindcss/typography": "^0.5.19",
-    "@tailwindcss/vite": "^4.1.18",
-    "@types/node": "^25",
-    "@types/react": "^19.2.7",
-    "@types/react-dom": "^19.2.3",
-    "@vercel/node": "^5.5.16",
-    "@vercel/react-router": "^1.2.4",
-    "react-router-devtools": "^6.0.0",
+    "@cloudflare/vite-plugin": "^1.72.4",
+    "@react-router/dev": "^7.18.8",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "tailwindcss": "^4.1.18",
     "typescript": "^5.9.3",
-    "vite": "^7.3.0",
-    "vite-tsconfig-paths": "^6.0.3"
+    "vite": "^7.3.8",
+    "vite-tsconfig-paths": "^6.1.1",
+    "wrangler": "^4.177.0"
   }
 }

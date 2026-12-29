@@ -33,7 +33,8 @@ For example:
 
 The [Unlurker Frontend](https://github.com/jasonthorsness/unlurker-web) is a small
 [React Router](https://reactrouter.com/) app. The instance at
-[hn.unlurker.com](https://hn.unlurker.com) is deployed to [Vercel](https://vercel.com/). To retrieve
+[hn.unlurker.com](https://hn.unlurker.com) is deployed to
+[Cloudflare Workers](https://workers.cloudflare.com/). To retrieve
 data to render a page it makes an API call to the Unlurker Backend.
 
 The [Unlurker Backend](https://github.com/jasonthorsness/unlurker-web-backend) is a small

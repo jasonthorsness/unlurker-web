@@ -45,11 +45,19 @@ const suggestedStories = [
   { id: 33804874, text: "OpenAI ChatGPT: Optimizing language models for dialogue" },
 ];
 
-export async function loader({ request }: Route.LoaderArgs) {
+// The browser keeps a page for 4 minutes; Cloudflare may serve it stale while refreshing in the background.
+export function headers() {
+  return {
+    "Cache-Control": "public, max-age=240",
+    "Cloudflare-CDN-Cache-Control": "public, max-age=240, stale-while-revalidate=60",
+  };
+}
+
+export async function loader({ request, context }: Route.LoaderArgs) {
   const sp = new URL(request.url).searchParams;
   const item = sp.get("item") ?? String(suggestedStories[0].id);
 
-  const res = await fetch(`${process.env.UNL_API}/item/${item}/tree`);
+  const res = await fetch(`${context.cloudflare.env.UNL_API}/item/${item}/tree`);
   if (!res.ok) throw new Error("Failed to fetch data");
   const data = ((await res.json()) ?? []) as RawItem[];
 
