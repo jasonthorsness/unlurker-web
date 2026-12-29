@@ -8,5 +8,7 @@
   "upload_source_maps": true,
   // Serve responses from cache according to the headers each route returns.
   "cache": { "enabled": true },
+  // Rendering the home page takes 50-200 ms, so this needs the Workers Paid plan.
+  "limits": { "cpu_ms": 1000 },
   "vars": { "UNL_API": "https://api.unlurker.com" },
 }
