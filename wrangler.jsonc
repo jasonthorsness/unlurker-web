@@ -4,6 +4,7 @@
   "main": "./workers/app.ts",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
+  "routes": [{ "pattern": "hn.unlurker.com", "custom_domain": true }],
   "observability": { "enabled": true },
   "upload_source_maps": true,
   // Serve responses from cache according to the headers each route returns.
